@@ -5,11 +5,13 @@
 !/LICENSE
 !/requirements.txt
 !/.gitignore
+!/.gitattributes
 !/examples/
 !/references/
 !/scripts/
 /examples/*
 !/examples/*.json
+!/examples/*.md
 /references/*
 !/references/*.md
 /scripts/*
@@ -19,3 +21,5 @@
 **/__pycache__/
 *.py[cod]
 .DS_Store
+*.pdf
+*.tex
