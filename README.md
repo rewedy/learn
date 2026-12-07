@@ -179,4 +179,6 @@ python scripts/compile_study_pdf.py /tmp/mini.tex /tmp/mini.pdf
 
 ## 许可证
 
+本项目基于 [yoli-mi/good-learning](https://github.com/yoli-mi/good-learning) 修改，原项目同以 MIT 许可发布。原版权声明保留在 [LICENSE](LICENSE) 中，修改部分版权归 rewedy。
+
 [MIT](LICENSE)
