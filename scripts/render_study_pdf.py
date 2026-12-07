@@ -433,7 +433,7 @@ PREAMBLE = r"""\documentclass[UTF8,a4paper,11pt]{ctexart}
 \usepackage[margin=22mm,headheight=14pt,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,array,longtable,booktabs,tikz,needspace,enumitem,fancyhdr,hyperref}
 \usepackage{microtype}
-\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Good Learning},bookmarks=false}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Learn},bookmarks=false}
 % 圆圈数字需要专门字体补字形；该字体只在 Windows 上有，缺了就退回主字体，
 % 不因换操作系统而整份 PDF 编译失败
 \IfFontExistsTF{Segoe UI Symbol}{\newfontfamily\circledfont{Segoe UI Symbol}}{\newcommand{\circledfont}{}}

@@ -26,7 +26,7 @@ def main() -> None:
     if args.source.suffix.lower() != ".tex" or args.output.suffix.lower() != ".pdf":
         raise SystemExit("Expected a .tex source and .pdf output")
 
-    with tempfile.TemporaryDirectory(prefix="good-learning-") as directory:
+    with tempfile.TemporaryDirectory(prefix="learn-") as directory:
         build = Path(directory)
         tex = build / "study.tex"
         shutil.copyfile(args.source, tex)

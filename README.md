@@ -1,4 +1,4 @@
-# Good Learning
+# Learn
 
 一个用于 AI agent 的学习 skill：根据考纲、教材、课件等材料建立知识清单，把知识点划成单元逐个讲透，再依据真实作答整理错题并调整后续单元内容
 
@@ -60,7 +60,7 @@
 仓库只有三层：入口指令、按阶段按需加载的细则、可执行脚本。不含教材、试卷、作答或生成的成品。
 
 ```text
-good-learning/
+learn/
 ├── SKILL.md                      唯一入口指令，agent 只读这一份就能起步
 ├── README.md                     给人看的说明（本文件）
 ├── LICENSE                       MIT
@@ -91,15 +91,15 @@ good-learning/
 
 ## 安装
 
-把仓库克隆或复制到当前 agent 的 skills 目录，命名保持 `good-learning`，然后重启或重新加载 skills。
+把仓库克隆或复制到当前 agent 的 skills 目录，目录名保持 `learn`（必须与 frontmatter 的 `name` 一致），然后重启或重新加载 skills。
 
 ```text
-Codex           ~/.codex/skills/good-learning/SKILL.md
-Claude Code     ~/.claude/skills/good-learning/SKILL.md
-WorkBuddy       ~/.workbuddy/skills/good-learning/SKILL.md
+Codex           ~/.codex/skills/learn/SKILL.md
+Claude Code     ~/.claude/skills/learn/SKILL.md
+WorkBuddy       ~/.workbuddy/skills/learn/SKILL.md
 ```
 
-校验：目录里应有 `SKILL.md`，且首行 frontmatter 的 `name` 为 `good-learning`；新建对话说「我准备复习××，课件在这里」，能先出知识清单而不是直接讲课，即加载成功。
+校验：目录里应有 `SKILL.md`，且首行 frontmatter 的 `name` 为 `learn`；新建对话说「我准备复习××，课件在这里」，能先出知识清单而不是直接讲课，即加载成功。
 
 示例请求：
 
