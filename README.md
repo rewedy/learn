@@ -71,7 +71,8 @@ learn/
 │   ├── source-search.md          资料检索与书目核对
 │   ├── prepare-and-plan.md       知识清单、单元划分、层级推导
 │   ├── knowledge-types.md        类型 × 层级 → 题型与掌握标准
-│   ├── unit-study.md             单元讲义、必答制、作答回收
+│   ├── unit-study.md             归纳式讲解、单元讲义、必答制、作答回收
+│   ├── question-check.md         出题四维合理性检验：出前自检 + 出后复核
 │   ├── mock-exam.md              覆盖矩阵、套卷、跨套汇总
 │   ├── latex-export.md           Markdown → LaTeX → PDF
 │   └── visual-map-design.md      总结导图的设计约束
@@ -79,6 +80,7 @@ learn/
 │   ├── render_study_pdf.py       Markdown → 可重编译 .tex（四类文档）
 │   ├── compile_study_pdf.py      .tex → PDF，调用 xelatex/lualatex
 │   ├── plan_exam.py              知识清单 → 覆盖矩阵草稿 + 三项校验
+│   ├── check_questions.py        题目机械核对：题号/答案/必答覆盖/题型禁用词
 │   ├── make_answer_sheet.py      按需生成作答文件，默认流程不触发
 │   ├── check_answer_images.py    图片作答的题号核对，仅在分不清时兜底
 │   └── render_summary_map.py     JSON → SVG，可选 PNG
@@ -133,6 +135,7 @@ scripts/render_study_pdf.py      常用 Markdown → LaTeX
 scripts/compile_study_pdf.py     LaTeX → PDF
 scripts/make_answer_sheet.py     讲义或套卷 Markdown → 作答文件（按需，默认流程不用）
 scripts/check_answer_images.py   核对图片作答的题号与漏交
+scripts/check_questions.py       题目机械核对（答案/必答覆盖/概念型禁用题型），需人工复核推理与超纲
 scripts/plan_exam.py             知识清单 → 覆盖矩阵草稿（题型由类型×层级推导）+ 三项校验
 scripts/render_summary_map.py    JSON → SVG，可选 PNG
 ```
