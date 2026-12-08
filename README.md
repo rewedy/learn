@@ -93,6 +93,10 @@ learn/
 
 把仓库克隆或复制到当前 agent 的 skills 目录，目录名保持 `learn`（必须与 frontmatter 的 `name` 一致），然后重启或重新加载 skills。
 
+```bash
+git clone https://github.com/rewedy/learn.git ~/.workbuddy/skills/learn
+```
+
 ```text
 Codex           ~/.codex/skills/learn/SKILL.md
 Claude Code     ~/.claude/skills/learn/SKILL.md
