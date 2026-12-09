@@ -20,8 +20,12 @@ TOKEN = re.compile(
 STAR = "\x00"
 # 题号允许带括号说明，如 **A1.（填步题）**、**C1-01.**；括号内的字作为题型标签保留
 QUESTION = re.compile(
-    r"^\*\*((?:[A-Z]\d+(?:-\d+)?|题\s*\d+|练习\s*\d+|\d+))\s*[.．:：]?\s*(（[^）]*）)?\s*\*\*\s*(.*)$"
+    r"^\*\*((?:[A-Z]\d+(?:-\d+)?(?:\*\d+)?|题\s*\d+|练习\s*\d+|\d+))\s*[.．:：]?\s*(（[^）]*）)?\s*\*\*\s*(.*)$"
 )
+# 知识点讲解之后的自检题块，用一行加粗标记开头；渲染器据此给独立题留作答空白
+SELFCHECK = re.compile(r"^\*\*自检")
+# 综合题小问：**Q2*1**，母题本身只交代情境，不占作答空白
+SUBPART_LINE = re.compile(r"^\*\*(?P<label>[A-Z]\d+)\*(?P<idx>\d+)\.?\*\*")
 HEADING = re.compile(r"^(#{1,3})\s+(.*)$")
 ORDERED = re.compile(r"^\d+\.\s+(.*)$")
 OPTION = re.compile(r"^[A-DＡ-Ｄ][.．、)）]\s*\S")
@@ -169,6 +173,10 @@ def question_space(tag: str = "", prompt: str = "") -> int:
     text = f"{tag} {prompt}"
     if re.search(r"填步|填空|补全|默写", tag):
         return 26
+    # 选择题、判断题只写字母，先按题型标签定空白；否则题干里的“计算机”“求解”
+    # 一类词会把留白误判成大题
+    if re.search(r"选择|判断|单选|多选|正误", tag):
+        return 14
     # 概念型的辨析题要写依据、对比与理由，比一般简答占地方
     if re.search(r"辨析", tag):
         return 58
@@ -197,6 +205,7 @@ def body_tex(markdown: str, kind: str, layout: str) -> str:
     paragraph: list[str] = []
     list_kind: str | None = None
     in_exercises = kind == "exam"
+    in_answers = False
     error_seen = False
     unit_seen = False
     exam_space = 40
@@ -308,25 +317,33 @@ def body_tex(markdown: str, kind: str, layout: str) -> str:
                     if unit_seen:
                         out.append(break_unit)
                     unit_seen = True
+                    in_answers = False
                     in_exercises = False
                 elif kind == "errors" and level == 2 and re.match(r"错题\s*\d", title):
                     if error_seen:
                         out.append(r"\clearpage")
                     error_seen = True
                     in_exercises = False
-                elif level == 3 and "举一反三" in title:
+                elif level == 2 and "答案" in title:
+                    in_answers = True
+                    in_exercises = False
+                    out.append(r"\clearpage")
+                elif level == 2 and re.search(r"必答|独立练习|练习题|自主练习|巩固练习", title):
+                    in_answers = False
+                    out.append(break_unit)
+                    in_exercises = True
+                elif level == 2:
+                    in_answers = False
+                    in_exercises = False
+                elif level == 3 and "混合题答案" in title:
+                    in_exercises = False
+                    out.append(r"\clearpage")
+                elif level == 3 and not in_answers and "举一反三" in title:
                     in_exercises = True
                 elif kind == "errors" and level == 3 and "再做一题" in title:
                     in_exercises = True
-                elif level == 2 and re.search(r"独立练习|练习题|自主练习|巩固练习", title):
-                    out.append(break_unit)
-                    in_exercises = True
-                elif level == 2 and "答案" in title:
-                    in_exercises = False
-                    out.append(r"\clearpage")
-                elif level == 3 and "混合题答案" in title:
-                    out.append(r"\clearpage")
-                elif level == 2:
+                else:
+                    # 答案区里的小标题仍是解析，不是作答区；其他三级标题回到讲解
                     in_exercises = False
             command = {1: "chaptertitle", 2: "section", 3: "subsection"}[level]
             if level == 2:
@@ -339,6 +356,9 @@ def body_tex(markdown: str, kind: str, layout: str) -> str:
             out.append("\\" + command + "{" + inline(title) + "}")
             i += 1
             continue
+        # 知识点讲解后的自检题块：一行加粗标记开区，遇到下一个标题自动结束
+        if kind in ("lesson", "errors") and not in_answers and SELFCHECK.match(line):
+            in_exercises = True
         if in_exercises and kind in ("lesson", "errors", "exam"):
             question = QUESTION.match(line)
             if question:
@@ -384,6 +404,14 @@ def body_tex(markdown: str, kind: str, layout: str) -> str:
                     continue
                 suffix = "Colon" if kind == "errors" else ""
                 space = question_space(tag or "", prompt)
+                # 母题后面紧跟自己的小问时，作答落在小问上，母题不留空白
+                k = j
+                while k < len(lines) and not lines[k].strip():
+                    k += 1
+                if k < len(lines):
+                    sub = SUBPART_LINE.match(lines[k].strip())
+                    if sub and sub.group("label") == label:
+                        space = 0
                 if layout == "loose":
                     out.append(r"\PracticeQuestion" + suffix + "{" + inline(display) + "}{" + prompt_tex + "}{" + str(space) + "}")
                 else:
