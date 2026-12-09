@@ -93,6 +93,8 @@ learn/
 
 ## 安装
 
+### 用户级：所有项目可用
+
 把仓库克隆或复制到当前 agent 的 skills 目录，目录名保持 `learn`（必须与 frontmatter 的 `name` 一致），然后重启或重新加载 skills。
 
 ```bash
@@ -104,6 +106,18 @@ Codex           ~/.codex/skills/learn/SKILL.md
 Claude Code     ~/.claude/skills/learn/SKILL.md
 WorkBuddy       ~/.workbuddy/skills/learn/SKILL.md
 ```
+
+### 项目级：只在该项目里生效
+
+WorkBuddy 把 skill 放进项目根目录的 `.workbuddy/skills/learn`，随项目走，团队成员共享同一份规则：
+
+```bash
+# 在项目根目录执行
+mkdir -p .workbuddy/skills
+git clone https://github.com/rewedy/learn.git .workbuddy/skills/learn
+```
+
+目录名同样必须是 `learn`（与 frontmatter 的 `name` 一致）。项目级与用户级可以并存，项目级只在这个工作区可用；重启或重新加载 skills 后生效。
 
 校验：目录里应有 `SKILL.md`，且首行 frontmatter 的 `name` 为 `learn`；新建对话说「我准备复习××，课件在这里」，能先出知识清单而不是直接讲课，即加载成功。
 
